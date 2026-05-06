@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn test:*)",
+      "Bash(python -c \"from docx import Document; doc = Document\\(r'd:\\\\Ahmed Ehab\\\\TestingCourse\\\\FinalProject\\\\Automation Testing Project -G2.docx'\\); [print\\(para.text\\) for para in doc.paragraphs]\")"
+    ]
+  }
+}
