@@ -17,7 +17,6 @@ public class signUpTests extends BaseTests {
     @Test
     public void signUpWithValidDataTest() {
         var signUpPage = homePage.clickOnSignUpButton();
-        // signUpPage.enterName("Ahmed Ehab");
         signUpPage.enterEmail("ahmed.ehab@example.com");
         signUpPage.selectCountry("مصر");
         signUpPage.selectState("القاهرة");

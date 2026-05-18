@@ -14,10 +14,11 @@ public class WindowManager {
     }
     public void switchWindow(String tabTitle) {
         Set<String> windowHandles = driver.getWindowHandles();
-        System.out.println("No. of Windows: " + windowHandles.size());
+        System.out.println("Number of opened tabs: " + windowHandles.size());
         for (String windowHandle : windowHandles) {
+            System.out.println("Switching to window: " + windowHandle);
             driver.switchTo().window(windowHandle);
-            if (driver.getTitle().equals(tabTitle)) {
+            if (driver.getTitle().contains(tabTitle)) {
                 break;
             }
         }

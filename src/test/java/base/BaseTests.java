@@ -1,11 +1,13 @@
 package base;
 
 import Pages.HomePage;
+import Utils.WindowManager;
 import com.google.common.io.Files;
 import org.openqa.selenium.*;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.testng.ITestResult;
 import org.testng.annotations.*;
+
 import java.io.File;
 import java.io.IOException;
 
@@ -15,7 +17,6 @@ public class BaseTests {
 
     @BeforeClass
     public void setUp() {
-        // driver = new ChromeDriver();
         driver = new EdgeDriver();
         driver.manage().window().maximize();
         goHome();
@@ -23,6 +24,13 @@ public class BaseTests {
 
     @BeforeMethod
     public void goHome() {
+        String firstHandle = driver.getWindowHandles().iterator().next();
+        for (String handle : driver.getWindowHandles()) {
+            if (!handle.equals(firstHandle)) {
+                driver.switchTo().window(handle).close();
+            }
+        }
+        driver.switchTo().window(firstHandle);
         driver.get("https://eyouthlearning.com/");
         homePage = new HomePage(driver);
     }
@@ -34,7 +42,7 @@ public class BaseTests {
             File screenShot = camera.getScreenshotAs(OutputType.FILE);
 
             try {
-                Files.move(screenShot, new File("resources/ScreenShots/" + testResult.getName() + ".png"));
+                Files.move(screenShot, new File("/ScreenShots/" + testResult.getName() + ".png"));
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -44,5 +52,9 @@ public class BaseTests {
     @AfterClass
     public void tearDown() {
         driver.quit();
+    }
+
+    public WindowManager getWindowManager() {
+        return new WindowManager(driver);
     }
 }

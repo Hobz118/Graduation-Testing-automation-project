@@ -1,7 +1,9 @@
 package Pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
@@ -15,6 +17,9 @@ public class HomePage {
     private By courses = By.cssSelector("a[class='font-light']");
     private By signUpButton = By.xpath("//a[@href='/ar/auth/register']");
     private By loginButton = By.xpath("//a[@href='/ar/auth/login?redirect=/ar?']");
+    private By linkedIn = By.xpath("//a[contains(@href,'linkedin')]");
+    private By faceBook = By.xpath("//a[contains(@href,'facebook')]");
+    private By instaGram = By.xpath("//a[contains(@href,'instagram')]");
 
     public HomePage(WebDriver driver) {
         this.driver = driver;
@@ -49,6 +54,21 @@ public class HomePage {
         wait.until(ExpectedConditions.elementToBeClickable(loginButton));
         driver.findElement(loginButton).click();
         return new LogInPage(driver);
+    }
+
+    public void clickOpenLinkedIn() {
+        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(linkedIn));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+    }
+
+    public void clickOpenFaceBook() {
+        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(faceBook));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+    }
+
+    public void clickOpenInstaGram() {
+        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(instaGram));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
     }
 
     public String getCurrentUrl() {
