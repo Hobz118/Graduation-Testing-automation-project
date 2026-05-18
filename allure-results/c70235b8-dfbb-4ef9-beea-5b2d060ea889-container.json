@@ -1,1 +1,0 @@
-{"uuid":"c70235b8-dfbb-4ef9-beea-5b2d060ea889","name":"base.BaseTests.goHome","children":["797900af-25b5-42ff-9490-6f2220996c0d"],"description":"","befores":[{"name":"goHome","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1779004845120,"stop":1779004846020}],"afters":[],"start":1779004845120,"stop":1779004846021}
