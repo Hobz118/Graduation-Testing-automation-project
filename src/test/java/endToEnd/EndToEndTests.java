@@ -2,7 +2,7 @@ package endToEnd;
 
 import base.BaseTests;
 
-import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.*;
 
 import org.testng.annotations.*;
 

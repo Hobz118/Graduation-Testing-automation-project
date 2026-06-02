@@ -14,10 +14,10 @@ public class CoursePage {
     private WebDriver driver;
     private WebDriverWait wait;
     private By powerBiCourse = By.cssSelector("a[href='/ar/courses/power-bi-for-data-analysis']");
-    private By subscribePowerBi = By.xpath("(//button[contains(@class,'relative')])[3]");
-    private By courseCard = By.xpath("//div[contains(@class,'border-light-blue flex')]");
+    private By subscribePowerBi = By.xpath("(//button[contains(@class,'relative')])[2]");
+    private By courseCard = By.xpath("//div[contains(@class,'flex min')]");
     private By courseImage = By.xpath(".//img");
-    private By courseTitle = By.xpath(".//h3");
+    private By courseTitle = By.xpath(".//h2");
     private By courseInstructor = By.xpath(".//h6");
     private By courseSubscribeButton = By.xpath(".//button");
 
@@ -34,8 +34,8 @@ public class CoursePage {
     }
 
     public CartPage clickPowerBiSubscribe() {
-        wait.until(ExpectedConditions.elementToBeClickable(subscribePowerBi));
-        driver.findElement(subscribePowerBi).click();
+        var element = wait.until(ExpectedConditions.elementToBeClickable(subscribePowerBi));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
         return new CartPage(driver);
     }
 
